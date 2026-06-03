@@ -1,0 +1,6 @@
+table,profile_row_count,source_file_in_profile,categorical_profile_columns,numeric_profile_columns,datetime_profile_columns,source_was_header_only
+departments,11597,data/departments.csv,6,0,0,false
+diagnosis,1531262,data/diagnosis.csv,4,0,0,false
+encounters,7675801,data/encounters.csv,11,10,3,false
+patients,947685,data/patients.csv,10,0,0,false
+tigercensuscodes,2463,data/tigercensuscodes.csv,0,3,0,false

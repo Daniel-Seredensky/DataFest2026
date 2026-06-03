@@ -1,0 +1,26 @@
+from_state,to_state,transition_pair,transition_count,patients,median_days_to_next,transition_within_90d_rate
+Office Visit,Office Visit,Office Visit -> Office Visit,720101,163409,31.0,0.7695267747163245
+Office Visit,Lab Visit,Office Visit -> Lab Visit,546339,142366,0.0,0.9422666146842894
+Lab Visit,Office Visit,Lab Visit -> Office Visit,442264,126939,12.0,0.8415313025704104
+Appointment,Appointment,Appointment -> Appointment,423441,57364,0.0,0.9961978174054945
+Hospital Encounter,Hospital Encounter,Hospital Encounter -> Hospital Encounter,356838,77869,2.0,0.9548702772686766
+Hospital Encounter,Office Visit,Hospital Encounter -> Office Visit,270973,105269,11.446527777777778,0.8869592173389969
+Patient Outreach,Patient Outreach,Patient Outreach -> Patient Outreach,270062,40468,6.0,0.9891876680169739
+Office Visit,Imaging,Office Visit -> Imaging,246977,101050,0.0,0.9567733027771816
+Treatment,Treatment,Treatment -> Treatment,221212,19361,4.0,0.9988924651465563
+Appointment,Hospital Encounter,Appointment -> Hospital Encounter,197318,95776,0.5399305555555556,0.9943086793906283
+Imaging,Office Visit,Imaging -> Office Visit,196991,90555,20.0,0.8375255722342645
+Office Visit,Hospital Encounter,Office Visit -> Hospital Encounter,156989,72968,7.625,0.932339208479575
+Lab Visit,Lab Visit,Lab Visit -> Lab Visit,136288,60634,17.0,0.8373077600375675
+Patient Outreach,Office Visit,Patient Outreach -> Office Visit,121707,55716,10.0,0.9186160204425382
+Hospital Encounter,Appointment,Hospital Encounter -> Appointment,107541,55549,0.9430555555555555,0.9092811113900745
+Lab Requisition,Lab Requisition,Lab Requisition -> Lab Requisition,103104,23136,10.0,0.8202106610800745
+Lab Visit,Hospital Encounter,Lab Visit -> Hospital Encounter,88923,48715,6.454166666666667,0.9499229670613902
+Office Visit,Patient Outreach,Office Visit -> Patient Outreach,83611,39443,5.0,0.9151068639293872
+Office Visit,Appointment,Office Visit -> Appointment,80013,52491,4.0,0.8871058453001387
+Lab Visit,Imaging,Lab Visit -> Imaging,75729,49761,7.0,0.9231073961098126
+Imaging,Imaging,Imaging -> Imaging,72568,39307,0.0,0.9214943225664205
+Imaging,Lab Visit,Imaging -> Lab Visit,61234,40298,8.0,0.8742855276480387
+Hospital Encounter,Lab Visit,Hospital Encounter -> Lab Visit,55524,32993,12.6375,0.874360636841726
+Appointment,Office Visit,Appointment -> Office Visit,54312,39048,10.0,0.8715937546030343
+Hospital Encounter,Patient Outreach,Hospital Encounter -> Patient Outreach,49359,25723,3.3979166666666667,0.9555704126906948

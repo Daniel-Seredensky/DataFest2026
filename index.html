@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Journeys as State-Space Transitions</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #18212f;
+      --muted: #5d6778;
+      --line: #d9dee7;
+      --accent: #0f766e;
+      --accent-2: #9a3412;
+      --thead: #eef3f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 38px 22px 64px;
+    }
+
+    header {
+      padding: 18px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 3.8rem;
+      line-height: 1.02;
+      letter-spacing: 0;
+      max-width: 980px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .subtitle {
+      max-width: 930px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 4px;
+    }
+
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+
+    section {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .callout {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .callout strong {
+      color: var(--accent);
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .steps li {
+      margin: 8px 0;
+    }
+
+    .figure-section {
+      padding: 34px 0;
+    }
+
+    .figure-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .figure-head p {
+      max-width: 780px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .figure-frame {
+      width: 100%;
+      height: var(--height, 650px);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      display: block;
+    }
+
+    .figure-link {
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1120px;
+      font-size: 0.91rem;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--thead);
+      color: #243244;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .interpretation {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .note-list {
+      columns: 2;
+      column-gap: 30px;
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .note-list li {
+      break-inside: avoid;
+      margin: 0 0 10px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.94em;
+      background: #edf2f4;
+      padding: 0.12em 0.3em;
+      border-radius: 4px;
+    }
+
+    footer {
+      padding-top: 26px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      main {
+        padding: 26px 14px 48px;
+      }
+
+      h1 {
+        font-size: 2.25rem;
+      }
+
+      .meta-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .figure-head {
+        display: block;
+      }
+
+      .figure-link {
+        display: inline-block;
+        margin-top: 8px;
+      }
+
+      .figure-frame {
+        height: 560px;
+      }
+
+      .note-list {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Patient Journeys as State-Space Transitions</h1>
+      <p class="subtitle">
+        We converted static encounter records into observed patient timelines, counted state-to-state movement in a sliding window over each patient's journey, and then asked where high-volume pathways also showed slow or uneven follow-up timing.
+      </p>
+      <div class="meta-grid" aria-label="analysis scope">
+        <div class="metric">
+          <span>Encounters</span>
+          <strong>7,675,801</strong>
+        </div>
+        <div class="metric">
+          <span>Patients</span>
+          <strong>947,685</strong>
+        </div>
+        <div class="metric">
+          <span>Window</span>
+          <strong>2022-01-01 to 2025-12-31</strong>
+        </div>
+        <div class="metric">
+          <span>Transition endpoint</span>
+          <strong>Within 90 days</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="two-col" aria-labelledby="problem">
+      <div>
+        <h2 id="problem">Question Framing</h2>
+        <p>
+          The challenge asked for longitudinal pictures of patient journeys through SVH rather than another static snapshot. Our final framing treats encounters as a finite state space: each patient contributes an ordered sequence of encounter states, and each adjacent pair becomes an observed transition.
+        </p>
+        <p>
+          This makes the broad prompt tractable. We can identify common movement patterns, measure time to the next observed state, and stratify the highest-volume transitions by geography, demographics, diagnosis cohort, and MyChart activation status.
+        </p>
+      </div>
+      <div class="callout">
+        <h3>Core idea</h3>
+        <p>
+          For each patient, sort encounters by time, slide a one-step window along the sequence, aggregate <strong>from-state to to-state</strong> transitions, and then look for paths with high volume and lower observed 90-day completion.
+        </p>
+      </div>
+    </section>
+
+    <section class="two-col" aria-labelledby="implementation">
+      <div>
+        <h2 id="implementation">Implementation Outline</h2>
+        <ol class="steps">
+          <li>Use <code>heads/extract_column_domains.py</code> and <code>heads/samples/col_domains.json</code> to understand available fields and lookup domains before committing to the transition model.</li>
+          <li>Build a canonical encounter time: <code>AdmissionInstant</code> when present, otherwise encounter <code>Date</code> at midnight.</li>
+          <li>Use <code>encounters.Type</code> as the state label, preserving the source encounter vocabulary rather than collapsing states prematurely.</li>
+          <li>Left-join patient and department dimensions after reducing lookup tables to one row per key.</li>
+          <li>Within each patient, order by <code>EncounterInstant, EncounterKey</code>, use a lead operation to attach the next encounter, and compute <code>days_to_next</code>.</li>
+          <li>Aggregate high-volume transition pairs, diagnosis-cohort transitions, 90-day timing deltas by stratum, and exploratory chi-square/Cramer's V screens.</li>
+        </ol>
+      </div>
+      <div class="callout">
+        <h3>Quality notes</h3>
+        <p>
+          The timestamp audit found no missing canonical encounter instants. About 1.05M encounter times came from admission timestamps and 6.63M came from date-only encounter records, so same-day transitions can legitimately have <code>days_to_next = 0</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-dx">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-dx">High-Volume Transition Timing by Disease Cohort</h2>
+          <p>Broad ICD-derived cohorts help separate clinically different journey types before comparing volume and median days to the next state.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/figures/diagnosis_cohort_transition_volume_timing.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 640px" title="High-volume transition timing by disease cohort" src="outputs/patient_journey_simple/figures/diagnosis_cohort_transition_volume_timing.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-map">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-map">Home-Origin 90-Day Delta Map</h2>
+          <p>The dropdown covers the eight largest high-volume transition pairs. Marker color shows each home block group's 90-day rate delta from the overall rate for the selected transition.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/figures/home_cbg_transition_90d_map.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 760px" title="Home-origin 90-day delta map" src="outputs/patient_journey_simple/figures/home_cbg_transition_90d_map.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-map-30d">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-map-30d">Home-Origin 30-Day Delta Map</h2>
+          <p>This appendix view repeats the home-origin map with a stricter 30-day endpoint, making short-term follow-up variation easier to inspect.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/appendum/home_cbg_transition_30d_delta_map.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 760px" title="Home-origin 30-day delta map" src="outputs/patient_journey_simple/appendum/home_cbg_transition_30d_delta_map.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-rates">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-rates">Observed State Transition Rates</h2>
+          <p>This transition-rate mosaic shows where patients most often go next from each current encounter state, normalizing within the from-state.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/figures/state_transition_matrix_heatmap.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 660px" title="Observed state transition rates" src="outputs/patient_journey_simple/figures/state_transition_matrix_heatmap.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-sankey">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-sankey">Highest-Volume Observed State Transitions</h2>
+          <p>The Sankey view emphasizes the raw volume of the most common adjacent state changes across all observed patient timelines.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/figures/state_transition_sankey.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 720px" title="Highest-volume observed state transitions" src="outputs/patient_journey_simple/figures/state_transition_sankey.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-delta">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-delta">90-Day Transition Rate Delta by Stratum</h2>
+          <p>This mosaic compares stratum-specific 90-day completion against the overall rate for each high-volume transition. The refreshed stratifiers include binary MyChart activation status.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/figures/stratified_transition_90d_delta_heatmap.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 700px" title="90-day transition rate delta by stratum" src="outputs/patient_journey_simple/figures/stratified_transition_90d_delta_heatmap.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-geo-delta">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-geo-delta">Department County 90-Day Delta Mosaic</h2>
+          <p>This focused appendix mosaic removes weaker MyChart-status rows and isolates the department-county differences that were more operationally visible.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/appendum/geography_transition_90d_delta_mosaic.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 620px" title="Department county 90-day delta mosaic" src="outputs/patient_journey_simple/appendum/geography_transition_90d_delta_mosaic.html" loading="lazy"></iframe>
+    </section>
+
+    <section class="figure-section" aria-labelledby="fig-scatter">
+      <div class="figure-head">
+        <div>
+          <h2 id="fig-scatter">Volume and Timing for High-Volume Observed Transitions</h2>
+          <p>High-volume transitions are plotted by median days to next state and observed transition count; color tracks the share completed within 90 days.</p>
+        </div>
+        <a class="figure-link" href="outputs/patient_journey_simple/figures/transition_efficiency_volume_timing.html">Open figure</a>
+      </div>
+      <iframe class="figure-frame" style="--height: 660px" title="Volume and timing for high-volume observed transitions" src="outputs/patient_journey_simple/figures/transition_efficiency_volume_timing.html" loading="lazy"></iframe>
+    </section>
+
+    <section aria-labelledby="tests">
+      <h2 id="tests">Key Test Tables</h2>
+      <p>
+        Because the data are large, very small differences can produce tiny p-values. The tables therefore sort by Cramer's V, an effect-size screen for association strength. These are exploratory comparisons, not causal estimates.
+      </p>
+      <p>
+        The deviation columns show the largest positive and negative cell-level differences in percentage points. For destination mix, the delta compares a stratum's next-state rate to the overall next-state rate from the same current state. For efficiency, the delta compares a stratum's 90-day completion rate to the overall rate for that transition.
+      </p>
+
+      <h3>Destination Mix Association Screens</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>From state</th>
+              <th>Stratifier</th>
+              <th>Cramer's V</th>
+              <th>p-value</th>
+              <th>Rows in test</th>
+              <th>Strata</th>
+              <th>Largest + deviation</th>
+              <th>Largest - deviation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Pre-Endoscopy Assessment</td><td>geography_department_county</td><td>0.696</td><td>&lt;0.001</td><td>18,546</td><td>2</td><td>RILEY: to Procedure visit (+34.6 pp)</td><td>RILEY: to Hospital Encounter (-22.4 pp)</td></tr>
+            <tr><td>Appointment</td><td>geography_department_specialty</td><td>0.282</td><td>&lt;0.001</td><td>766,162</td><td>45</td><td>Radiation Oncology: to Hospital Encounter (+64.3 pp)</td><td>Maternal and Fetal Medicine: to Appointment (-54.7 pp)</td></tr>
+            <tr><td>Routine Prenatal</td><td>geography_department_specialty</td><td>0.266</td><td>&lt;0.001</td><td>63,242</td><td>5</td><td>Maternal and Fetal Medicine: to Imaging (+30.4 pp)</td><td>Maternal and Fetal Medicine: to Routine Prenatal (-28.6 pp)</td></tr>
+            <tr><td>Follow-Up</td><td>geography_department_specialty</td><td>0.253</td><td>&lt;0.001</td><td>149,007</td><td>10</td><td>Cardiology: to Hospital Encounter (+44.3 pp)</td><td>Neurosurgery: to Lab Visit (-25.1 pp)</td></tr>
+            <tr><td>Lab Requisition</td><td>patient_mychart_activation_status</td><td>0.246</td><td>&lt;0.001</td><td>173,514</td><td>2</td><td>Not-Activated: to Lab Requisition (+10.9 pp)</td><td>Activated: to Lab Requisition (-10.4 pp)</td></tr>
+            <tr><td>Surgery</td><td>geography_department_county</td><td>0.234</td><td>&lt;0.001</td><td>72,660</td><td>3</td><td>*Unspecified: to Hospital Encounter (+36.5 pp)</td><td>*Unspecified: to Appointment (-33.6 pp)</td></tr>
+            <tr><td>Procedure visit</td><td>geography_department_specialty</td><td>0.225</td><td>&lt;0.001</td><td>122,513</td><td>27</td><td>Radiation Oncology: to Hospital Encounter (+75.6 pp)</td><td>Otolaryngology: to Office Visit (-29.6 pp)</td></tr>
+            <tr><td>Imaging</td><td>geography_department_specialty</td><td>0.224</td><td>&lt;0.001</td><td>499,509</td><td>6</td><td>Maternal and Fetal Medicine: to Routine Prenatal (+53.9 pp)</td><td>Maternal and Fetal Medicine: to Office Visit (-35.7 pp)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="interpretation">
+        Destination mix varies most visibly by department geography and specialty, with one notable MyChart activation signal for Lab Requisition next-state mix. This supports using stratified transition matrices rather than only system-wide averages.
+      </p>
+
+      <h3>90-Day Efficiency Association Screens</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transition</th>
+              <th>Stratifier</th>
+              <th>Cramer's V</th>
+              <th>p-value</th>
+              <th>Rows in test</th>
+              <th>Strata</th>
+              <th>Largest + deviation</th>
+              <th>Largest - deviation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Hospital Encounter -&gt; Appointment</td><td>geography_department_specialty</td><td>0.342</td><td>&lt;0.001</td><td>107,541</td><td>19</td><td>Neonatology (+9.0 pp)</td><td>Emergency Medicine (-14.5 pp)</td></tr>
+            <tr><td>Office Visit -&gt; Patient Outreach</td><td>demographic_birth_year_bin</td><td>0.332</td><td>&lt;0.001</td><td>80,559</td><td>23</td><td>2025 (+8.5 pp)</td><td>2005 (-29.6 pp)</td></tr>
+            <tr><td>Appointment -&gt; Office Visit</td><td>geography_department_county</td><td>0.317</td><td>&lt;0.001</td><td>54,312</td><td>9</td><td>*Unspecified (+8.7 pp)</td><td>JEFFERSON (-29.7 pp)</td></tr>
+            <tr><td>Hospital Encounter -&gt; Hospital Encounter</td><td>geography_department_specialty</td><td>0.312</td><td>&lt;0.001</td><td>356,838</td><td>20</td><td>Radiation Therapy (+4.5 pp)</td><td>Emergency Medicine (-16.8 pp)</td></tr>
+            <tr><td>Patient Outreach -&gt; Patient Outreach</td><td>geography_department_specialty</td><td>0.286</td><td>&lt;0.001</td><td>270,062</td><td>20</td><td>Primary Care (+0.9 pp)</td><td>Internal Medicine (-20.0 pp)</td></tr>
+            <tr><td>Appointment -&gt; Office Visit</td><td>geography_department_specialty</td><td>0.275</td><td>&lt;0.001</td><td>54,312</td><td>41</td><td>Radiation Oncology (+12.8 pp)</td><td>Occupational Medicine (-31.4 pp)</td></tr>
+            <tr><td>Lab Requisition -&gt; Lab Requisition</td><td>demographic_birth_year_bin</td><td>0.262</td><td>&lt;0.001</td><td>90,129</td><td>24</td><td>1900 (+14.2 pp)</td><td>2015 (-29.9 pp)</td></tr>
+            <tr><td>Hospital Encounter -&gt; Lab Visit</td><td>demographic_birth_year_bin</td><td>0.260</td><td>&lt;0.001</td><td>52,803</td><td>23</td><td>Unknown / missing (+10.1 pp)</td><td>2020 (-39.2 pp)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="interpretation">
+        The strongest 90-day efficiency differences are concentrated in specific transition and stratifier combinations. Department specialty, county, and age bin repeatedly matter, which makes them useful places for operational follow-up rather than broad population generalizations.
+      </p>
+
+      <h3>MyChart Activation Highlights</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transition</th>
+              <th>Cramer's V</th>
+              <th>p-value</th>
+              <th>Rows in test</th>
+              <th>Strata</th>
+              <th>Largest + deviation</th>
+              <th>Largest - deviation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Hospital Encounter -&gt; Hospital Encounter</td><td>0.101</td><td>&lt;0.001</td><td>356,838</td><td>2</td><td>Activated (+1.0 pp)</td><td>Not-Activated (-4.4 pp)</td></tr>
+            <tr><td>Imaging -&gt; Imaging</td><td>0.069</td><td>&lt;0.001</td><td>72,568</td><td>2</td><td>Activated (+0.7 pp)</td><td>Not-Activated (-4.9 pp)</td></tr>
+            <tr><td>Office Visit -&gt; Office Visit</td><td>0.054</td><td>&lt;0.001</td><td>720,101</td><td>2</td><td>Activated (+0.9 pp)</td><td>Not-Activated (-5.7 pp)</td></tr>
+            <tr><td>Office Visit -&gt; Hospital Encounter</td><td>0.031</td><td>&lt;0.001</td><td>156,989</td><td>2</td><td>Activated (+0.3 pp)</td><td>Not-Activated (-1.8 pp)</td></tr>
+            <tr><td>Treatment -&gt; Treatment</td><td>0.031</td><td>&lt;0.001</td><td>221,212</td><td>2</td><td>Activated (+0.0 pp)</td><td>Not-Activated (-0.3 pp)</td></tr>
+            <tr><td>Office Visit -&gt; Appointment</td><td>0.027</td><td>&lt;0.001</td><td>80,013</td><td>2</td><td>Activated (+0.4 pp)</td><td>Not-Activated (-1.7 pp)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="interpretation">
+        MyChart activation is detectable but generally weaker than department specialty or age effects in the 90-day efficiency screens. It should be treated as an access and engagement marker, not as an isolated explanation for follow-up timing.
+      </p>
+    </section>
+
+    <section aria-labelledby="caveats">
+      <h2 id="caveats">Important Caveats</h2>
+      <ul class="note-list">
+        <li>All journeys are observed only within the 2022-2025 data window. Some began before the first record and many likely continue after the last record.</li>
+        <li>A missing next encounter may mean no follow-up, out-of-system follow-up, data censoring, or care that resolved without another SVH encounter.</li>
+        <li>Rates are encounter-row rates, not patient-level causal effects. The patient counts in the CSV outputs are context for repeated-encounter concentration.</li>
+        <li>Date-only records use midnight timestamps, so same-day ordering uses <code>EncounterKey</code> as a deterministic tie-breaker.</li>
+        <li>Diagnosis cohorts are intentionally broad ICD-prefix groups. They reduce obvious clinical mixing but are not curated phenotypes.</li>
+        <li>Stratified cells are thresholded for minimum encounters and patients, so rare communities and rare transitions are not emphasized.</li>
+        <li>The geo map uses patient home block-group centroids. It is a spatial origin summary, not a direct measurement of travel burden.</li>
+        <li>Chi-square tests are exploratory screens. With this sample size, effect size and operational plausibility matter more than p-value alone.</li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>

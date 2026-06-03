@@ -1,0 +1,4 @@
+table,key_column,row_count,distinct_key_count,missing_key_count,duplicate_key_rows
+encounters,EncounterKey,7675801,7675801,0,0
+patients,DurableKey,947685,947685,0,0
+departments,DepartmentKey,11597,11597,0,0

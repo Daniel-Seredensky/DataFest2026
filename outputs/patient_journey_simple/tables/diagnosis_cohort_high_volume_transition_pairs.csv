@@ -1,0 +1,41 @@
+primary_dx_analysis_cohort,from_state,to_state,transition_pair,transition_count,patients,median_days_to_next,transition_within_90d_rate
+Chronic kidney disease,Lab Visit,Office Visit,Lab Visit -> Office Visit,10112,5000,8.0,0.8918117088607594
+Chronic kidney disease,Office Visit,Lab Visit,Office Visit -> Lab Visit,6559,3564,0.0,0.9281902729074554
+Chronic kidney disease,Office Visit,Office Visit,Office Visit -> Office Visit,6490,3400,52.0,0.611864406779661
+Chronic kidney disease,Lab Visit,Lab Visit,Lab Visit -> Lab Visit,2830,1955,19.0,0.8469964664310954
+Chronic kidney disease,Lab Visit,Patient Outreach,Lab Visit -> Patient Outreach,1657,1125,5.0,0.9776704888352444
+Musculoskeletal,Treatment,Treatment,Treatment -> Treatment,135508,13520,4.0,0.9997048144758981
+Musculoskeletal,Hospital Encounter,Hospital Encounter,Hospital Encounter -> Hospital Encounter,77394,22564,0.7145833333333333,0.9769749592991704
+Musculoskeletal,Office Visit,Imaging,Office Visit -> Imaging,74137,43933,0.0,0.9901263876337052
+Musculoskeletal,Office Visit,Office Visit,Office Visit -> Office Visit,68990,36503,28.0,0.8072039426003769
+Musculoskeletal,Imaging,Office Visit,Imaging -> Office Visit,54443,36797,18.0,0.8641147622283857
+Circulatory,Office Visit,Office Visit,Office Visit -> Office Visit,72936,33895,30.0,0.7655890095426127
+Circulatory,Office Visit,Lab Visit,Office Visit -> Lab Visit,58585,30636,0.0,0.9312451992830929
+Circulatory,Lab Visit,Office Visit,Lab Visit -> Office Visit,45382,25784,8.0,0.8661363536203781
+Circulatory,Hospital Encounter,Office Visit,Hospital Encounter -> Office Visit,19832,13164,12.541666666666666,0.9245663574021783
+Circulatory,Office Visit,Hospital Encounter,Office Visit -> Hospital Encounter,18848,12886,10.535763888888887,0.9451400679117148
+Other diagnosis cohort,Office Visit,Office Visit,Office Visit -> Office Visit,318533,115560,30.0,0.7752854492313198
+Other diagnosis cohort,Office Visit,Lab Visit,Office Visit -> Lab Visit,194521,85563,0.0,0.9449776630800788
+Other diagnosis cohort,Lab Visit,Office Visit,Lab Visit -> Office Visit,150092,67668,11.0,0.8711390347253685
+Other diagnosis cohort,Hospital Encounter,Office Visit,Hospital Encounter -> Office Visit,137556,74056,12.389583333333333,0.8768065369740324
+Other diagnosis cohort,Hospital Encounter,Hospital Encounter,Hospital Encounter -> Hospital Encounter,114830,47879,3.0291666666666663,0.9207349995645737
+Respiratory/acute,Office Visit,Office Visit,Office Visit -> Office Visit,79527,45595,41.0,0.7095200372200636
+Respiratory/acute,Office Visit,Lab Visit,Office Visit -> Lab Visit,27100,21134,0.0,0.91309963099631
+Respiratory/acute,Hospital Encounter,Hospital Encounter,Hospital Encounter -> Hospital Encounter,13627,5418,1.2395833333333333,0.9073163572319659
+Respiratory/acute,Office Visit,Imaging,Office Visit -> Imaging,12819,10952,0.0,0.9141118652000936
+Respiratory/acute,Lab Visit,Office Visit,Lab Visit -> Office Visit,11883,9983,20.0,0.8079609526213919
+Diabetes/metabolic/endocrine,Lab Visit,Office Visit,Lab Visit -> Office Visit,89396,43459,11.0,0.8517159604456576
+Diabetes/metabolic/endocrine,Office Visit,Office Visit,Office Visit -> Office Visit,43545,18544,28.0,0.8728212194281777
+Diabetes/metabolic/endocrine,Office Visit,Lab Visit,Office Visit -> Lab Visit,42393,24306,0.0,0.9281721038850753
+Diabetes/metabolic/endocrine,Lab Visit,Follow-Up,Lab Visit -> Follow-Up,27351,10183,6.0,0.9053416694087968
+Diabetes/metabolic/endocrine,Lab Visit,Lab Visit,Lab Visit -> Lab Visit,25804,16221,34.0,0.7544954270655713
+Routine/admin Z-codes,Office Visit,Lab Visit,Office Visit -> Lab Visit,183729,92450,0.0,0.9511835366218724
+Routine/admin Z-codes,Office Visit,Office Visit,Office Visit -> Office Visit,129388,69842,32.0,0.7467616780536062
+Routine/admin Z-codes,Lab Visit,Office Visit,Lab Visit -> Office Visit,119921,66781,16.0,0.7899367083329859
+Routine/admin Z-codes,Imaging,Office Visit,Imaging -> Office Visit,49808,31114,27.0,0.7876646321876004
+Routine/admin Z-codes,Office Visit,Imaging,Office Visit -> Imaging,44882,29880,0.0,0.9293035069738426
+Missing diagnosis lookup,Appointment,Appointment,Appointment -> Appointment,422784,57007,0.0,0.9964899333938844
+Missing diagnosis lookup,Patient Outreach,Patient Outreach,Patient Outreach -> Patient Outreach,228981,39114,6.0,0.9882173630126517
+Missing diagnosis lookup,Appointment,Hospital Encounter,Appointment -> Hospital Encounter,196320,95335,0.5381944444444444,0.9950234311328443
+Missing diagnosis lookup,Hospital Encounter,Hospital Encounter,Hospital Encounter -> Hospital Encounter,102975,25167,2.0013888888888887,0.9820927409565429
+Missing diagnosis lookup,Patient Outreach,Office Visit,Patient Outreach -> Office Visit,81276,37428,8.0,0.8977065800482307

@@ -1,0 +1,175 @@
+transition_pair,stratifier,outcome,chi_square,degrees_of_freedom,p_value,cramers_v,rows_in_test,strata_in_test
+Hospital Encounter -> Appointment,geography_department_specialty,transition_within_90d,12589.29413880723,18,0.0,0.34214772372162977,107541,19
+Office Visit -> Patient Outreach,demographic_birth_year_bin,transition_within_90d,8857.755970640326,22,0.0,0.3315925941784774,80559,23
+Appointment -> Office Visit,geography_department_county,transition_within_90d,5450.917570491976,8,0.0,0.3168012667505356,54312,9
+Hospital Encounter -> Hospital Encounter,geography_department_specialty,transition_within_90d,34777.016514509174,19,0.0,0.31218397957611094,356838,20
+Patient Outreach -> Patient Outreach,geography_department_specialty,transition_within_90d,22109.686458072876,19,0.0,0.2861274682564686,270062,20
+Appointment -> Office Visit,geography_department_specialty,transition_within_90d,4117.243130529307,40,0.0,0.27533115649728024,54312,41
+Lab Requisition -> Lab Requisition,demographic_birth_year_bin,transition_within_90d,6167.364189843918,23,0.0,0.2615878215298054,90129,24
+Hospital Encounter -> Lab Visit,demographic_birth_year_bin,transition_within_90d,3556.7414436783265,22,0.0,0.2595355469748234,52803,23
+Hospital Encounter -> Patient Outreach,demographic_birth_year_bin,transition_within_90d,2768.3228355419587,21,0.0,0.24141858827886,47498,22
+Hospital Encounter -> Appointment,demographic_birth_year_bin,transition_within_90d,5593.798027576173,23,0.0,0.2399833810528042,97128,24
+Appointment -> Appointment,geography_department_specialty,transition_within_90d,23583.140662345282,35,0.0,0.23599585077695823,423441,36
+Treatment -> Treatment,geography_department_specialty,transition_within_90d,12309.55881692389,5,0.0,0.2358940043900649,221212,6
+Patient Outreach -> Office Visit,demographic_birth_year_bin,transition_within_90d,6081.438774833142,21,0.0,0.22727625475788418,117733,22
+Appointment -> Appointment,geography_department_county,transition_within_90d,20259.438962037042,8,0.0,0.21873448295758666,423441,9
+Office Visit -> Patient Outreach,geography_department_specialty,transition_within_90d,3881.2544077713414,41,0.0,0.21545389341219798,83611,42
+Appointment -> Hospital Encounter,geography_department_specialty,transition_within_90d,8798.497005022655,39,0.0,0.21116449243165486,197318,40
+Hospital Encounter -> Hospital Encounter,demographic_birth_year_bin,transition_within_90d,14394.871073272983,23,0.0,0.20469847255734924,343541,24
+Hospital Encounter -> Office Visit,demographic_birth_year_bin,transition_within_90d,10711.866016939424,22,0.0,0.20210164548012052,262256,23
+Office Visit -> Hospital Encounter,demographic_birth_year_bin,transition_within_90d,5780.600245960886,22,0.0,0.1953937297543264,151409,23
+Patient Outreach -> Office Visit,geography_department_specialty,transition_within_90d,4644.142612851537,17,0.0,0.195341714459561,121707,18
+Hospital Encounter -> Patient Outreach,geography_department_specialty,transition_within_90d,1672.8299923696616,18,0.0,0.18409531101675278,49359,19
+Office Visit -> Hospital Encounter,geography_department_specialty,transition_within_90d,5267.912799682875,40,0.0,0.18318279330816017,156989,41
+Office Visit -> Office Visit,geography_department_specialty,transition_within_90d,24092.509190764624,40,0.0,0.1829128891832297,720101,41
+Hospital Encounter -> Lab Visit,geography_department_specialty,transition_within_90d,1853.3004041585482,19,0.0,0.18269747175822657,55524,20
+Lab Visit -> Office Visit,demographic_birth_year_bin,transition_within_90d,13500.530053096852,22,0.0,0.1770765660956813,430555,23
+Hospital Encounter -> Office Visit,geography_department_specialty,transition_within_90d,8036.431279478285,19,0.0,0.17221406096204653,270973,20
+Lab Visit -> Hospital Encounter,demographic_birth_year_bin,transition_within_90d,2500.444867390151,22,0.0,0.17140297134310245,85110,23
+Office Visit -> Imaging,geography_department_specialty,transition_within_90d,7229.570688309702,38,0.0,0.17109132857077733,246977,39
+Appointment -> Office Visit,demographic_birth_year_bin,transition_within_90d,1385.2504670152227,22,1.1174029220782008e-279,0.16374895799999645,51662,23
+Office Visit -> Appointment,geography_department_specialty,transition_within_90d,2103.730270967345,40,0.0,0.1621491778556445,80013,41
+Lab Requisition -> Lab Requisition,demographic_ethnicity,transition_within_90d,2304.944393531206,3,0.0,0.15988363293171345,90168,4
+Lab Requisition -> Lab Requisition,demographic_race,transition_within_90d,2223.3563945391275,8,0.0,0.15702844264643176,90168,9
+Hospital Encounter -> Appointment,geography_department_county,transition_within_90d,2359.356786084399,2,0.0,0.1481186602080606,107541,3
+Office Visit -> Office Visit,demographic_birth_year_bin,transition_within_90d,14899.331255662866,22,0.0,0.145060331049972,708059,23
+Office Visit -> Lab Visit,geography_department_specialty,transition_within_90d,10951.996165928464,38,0.0,0.14158444405206144,546339,39
+Office Visit -> Appointment,demographic_birth_year_bin,transition_within_90d,1471.3394375701278,22,4.127642285051031e-298,0.13877816091193285,76396,23
+Lab Visit -> Office Visit,geography_department_county,transition_within_90d,7615.137287045697,8,0.0,0.13121940793511935,442264,9
+Office Visit -> Patient Outreach,geography_department_county,transition_within_90d,1341.2425276007964,9,3.821036461854751e-283,0.1266548861507926,83611,10
+Office Visit -> Appointment,geography_department_county,transition_within_90d,1266.6817873976136,9,4.853272353464581e-267,0.12582110241579325,80013,10
+Hospital Encounter -> Hospital Encounter,geography_department_county,transition_within_90d,5556.253032458072,2,0.0,0.12478301056445269,356838,3
+Hospital Encounter -> Patient Outreach,geography_department_county,transition_within_90d,766.5359981408966,2,3.538530257926449e-167,0.12461866695900908,49359,3
+Hospital Encounter -> Office Visit,geography_department_county,transition_within_90d,4135.384441247271,2,0.0,0.12353639819149498,270973,3
+Imaging -> Imaging,demographic_birth_year_bin,transition_within_90d,1072.2398124218494,21,1.1155388302960616e-213,0.12240999139223568,71558,22
+Lab Visit -> Lab Visit,demographic_birth_year_bin,transition_within_90d,1957.0991894381937,22,0.0,0.12196621163851973,131563,23
+Office Visit -> Office Visit,demographic_sex_assigned_at_birth,transition_within_90d,9174.288764320241,5,0.0,0.11382347817932065,708123,6
+Office Visit -> Patient Outreach,demographic_sex_assigned_at_birth,transition_within_90d,1037.4426528706945,4,2.741326862431847e-223,0.11347655656123007,80566,5
+Imaging -> Lab Visit,demographic_birth_year_bin,transition_within_90d,715.6491408955453,22,3.872365425325371e-137,0.10912757908483042,60094,23
+Hospital Encounter -> Lab Visit,geography_department_county,transition_within_90d,632.8757034313273,2,3.739272663503494e-138,0.10676252554291016,55524,3
+Patient Outreach -> Patient Outreach,demographic_birth_year_bin,transition_within_90d,2907.770252514601,23,0.0,0.10641499525683933,256776,24
+Hospital Encounter -> Appointment,demographic_race,transition_within_90d,1094.351769423095,8,6.35543832347847e-231,0.10613789770537299,97144,9
+Office Visit -> Office Visit,geography_department_county,transition_within_90d,7924.9001611595795,9,0.0,0.10490596735025653,720101,10
+Office Visit -> Office Visit,demographic_race,transition_within_90d,7601.544744827892,8,0.0,0.10360878427618507,708123,9
+Hospital Encounter -> Hospital Encounter,patient_mychart_activation_status,transition_within_90d,3660.475568651049,1,0.0,0.1012822190517714,356838,2
+Lab Visit -> Imaging,demographic_birth_year_bin,transition_within_90d,753.8046344036345,22,3.369571969247314e-145,0.10078213531244322,74215,23
+Lab Requisition -> Lab Requisition,demographic_sex_assigned_at_birth,transition_within_90d,906.3036637088761,4,7.175646434082842e-195,0.10025606376512065,90168,5
+Office Visit -> Patient Outreach,demographic_race,transition_within_90d,800.5233077662884,8,1.587494511723214e-167,0.09968070240459335,80566,9
+Hospital Encounter -> Hospital Encounter,demographic_race,transition_within_90d,3258.017384825344,8,0.0,0.09737346884954837,343615,9
+Office Visit -> Patient Outreach,demographic_ethnicity,transition_within_90d,757.0269719116887,3,9.03129468727187e-164,0.0969348127178049,80566,4
+Appointment -> Office Visit,demographic_sex_assigned_at_birth,transition_within_90d,474.681911199428,4,2.0013881758881508e-101,0.09584779148706607,51670,5
+Appointment -> Office Visit,demographic_race,transition_within_90d,459.2704589208486,8,3.813618513938224e-94,0.09427901252581111,51670,9
+Hospital Encounter -> Office Visit,demographic_sex_assigned_at_birth,transition_within_90d,2247.0557573142587,6,0.0,0.0925582702907627,262291,7
+Office Visit -> Office Visit,demographic_ethnicity,transition_within_90d,5902.8854989064985,3,0.0,0.09130148246440618,708123,4
+Hospital Encounter -> Appointment,demographic_sex_assigned_at_birth,transition_within_90d,798.0869386543627,5,3.000190463269239e-170,0.09063941850044385,97144,6
+Appointment -> Appointment,demographic_race,transition_within_90d,2837.2561341578753,8,0.0,0.08949004530888628,354282,9
+Hospital Encounter -> Lab Visit,demographic_sex_assigned_at_birth,transition_within_90d,417.6805421248738,5,4.581666032037929e-88,0.08893069840006386,52813,6
+Hospital Encounter -> Patient Outreach,demographic_sex_assigned_at_birth,transition_within_90d,372.2102047000789,4,2.8032809529581876e-79,0.0885165496036354,47505,5
+Appointment -> Hospital Encounter,geography_department_county,transition_within_90d,1525.4925947628694,8,0.0,0.08792688740121368,197318,9
+Lab Visit -> Office Visit,demographic_sex_assigned_at_birth,transition_within_90d,3284.3093576751367,6,0.0,0.08733474032365578,430596,7
+Hospital Encounter -> Patient Outreach,demographic_race,transition_within_90d,337.6853071787169,8,3.842391619895597e-68,0.08431142335016123,47505,9
+Imaging -> Office Visit,demographic_birth_year_bin,transition_within_90d,1330.4248879154432,22,6.00226346227997e-268,0.08287437776974801,193709,23
+Imaging -> Imaging,demographic_sex_assigned_at_birth,transition_within_90d,482.95160299092754,4,3.258819459067956e-103,0.08215114209710572,71561,5
+Lab Visit -> Hospital Encounter,geography_department_county,transition_within_90d,546.1676263277441,8,8.644166910423156e-113,0.07837109666604102,88923,9
+Imaging -> Imaging,demographic_ethnicity,transition_within_90d,420.9850516126526,3,6.300266547593746e-91,0.07669995994724041,71561,4
+Appointment -> Office Visit,demographic_ethnicity,transition_within_90d,303.808428698713,3,1.4910781641185016e-65,0.07667974827302257,51670,4
+Office Visit -> Appointment,demographic_sex_assigned_at_birth,transition_within_90d,449.12466982789465,4,6.7155824442196716e-96,0.07666597654935756,76412,5
+Patient Outreach -> Office Visit,demographic_sex_assigned_at_birth,transition_within_90d,688.9826234327015,4,8.467620552349015e-148,0.07649594782562495,117742,5
+Imaging -> Imaging,demographic_race,transition_within_90d,411.4455321141427,8,6.664723810102261e-84,0.07582597003983514,71561,9
+Lab Visit -> Office Visit,demographic_race,transition_within_90d,2417.7282339967755,8,0.0,0.07493224518656885,430596,9
+Office Visit -> Hospital Encounter,demographic_sex_assigned_at_birth,transition_within_90d,814.6175217499275,5,7.959770482676459e-174,0.07334264584008501,151440,6
+Hospital Encounter -> Hospital Encounter,demographic_sex_assigned_at_birth,transition_within_90d,1790.5683015313332,6,0.0,0.07218706573267311,343615,7
+Hospital Encounter -> Office Visit,demographic_race,transition_within_90d,1365.9320849628393,8,1.3139280425352158e-289,0.07216437568985985,262291,9
+Patient Outreach -> Office Visit,demographic_race,transition_within_90d,610.3823398743905,8,1.3708806104193436e-126,0.07200046074428952,117742,9
+Imaging -> Office Visit,demographic_sex_assigned_at_birth,transition_within_90d,993.6744033209044,5,1.407149989489383e-212,0.07161915894035843,193725,6
+Patient Outreach -> Office Visit,demographic_ethnicity,transition_within_90d,577.8123344544554,3,6.504724812834074e-125,0.07005315506901189,117742,4
+Office Visit -> Hospital Encounter,demographic_race,transition_within_90d,729.6053941682917,8,3.018567463550517e-152,0.06941026741758977,151440,9
+Imaging -> Imaging,patient_mychart_activation_status,transition_within_90d,347.8405073386937,1,1.2514221213104418e-77,0.0692336934761615,72568,2
+Lab Visit -> Lab Visit,demographic_sex_assigned_at_birth,transition_within_90d,610.4907579119727,5,1.0941733786305669e-129,0.06811710126976729,131573,6
+Treatment -> Treatment,demographic_race,transition_within_90d,1003.0543343833209,8,3.272286459836795e-211,0.06777053027564743,218395,9
+Patient Outreach -> Patient Outreach,geography_department_county,transition_within_90d,1208.7764828333727,7,8.933729395511359e-257,0.0669023327850267,270062,8
+Lab Visit -> Office Visit,demographic_ethnicity,transition_within_90d,1717.1398831119686,3,0.0,0.06314919840845777,430596,4
+Lab Visit -> Hospital Encounter,demographic_sex_assigned_at_birth,transition_within_90d,336.12055758345554,5,1.7012970623013194e-70,0.06283861843348981,85122,6
+Office Visit -> Lab Visit,geography_department_county,transition_within_90d,2112.389428023859,9,0.0,0.062180740680708474,546339,10
+Appointment -> Hospital Encounter,demographic_birth_year_bin,transition_within_90d,657.8878586206495,23,3.2341835208099725e-124,0.05981122668622147,183902,24
+Hospital Encounter -> Patient Outreach,demographic_ethnicity,transition_within_90d,161.16554538332926,3,1.0270526647091077e-34,0.058246044794503696,47505,4
+Appointment -> Appointment,demographic_birth_year_bin,transition_within_90d,1159.8719294704413,24,8.736497449907069e-230,0.05722279841808749,354219,25
+Hospital Encounter -> Lab Visit,demographic_race,transition_within_90d,171.5405226256735,8,6.1317523687649994e-33,0.05699187502997435,52813,9
+Lab Visit -> Lab Visit,demographic_ethnicity,transition_within_90d,418.21706435119177,3,2.506074843642124e-90,0.056379015258241225,131573,4
+Lab Visit -> Lab Visit,geography_department_county,transition_within_90d,430.5774381312431,8,5.349036790516226e-88,0.05620783085354483,136288,9
+Lab Visit -> Lab Visit,demographic_race,transition_within_90d,415.4516119353127,8,9.256267761003563e-85,0.05619230350410242,131573,9
+Lab Visit -> Imaging,demographic_sex_assigned_at_birth,transition_within_90d,232.09074468573104,5,3.8110282412134485e-48,0.055920163945825344,74220,6
+Office Visit -> Office Visit,patient_mychart_activation_status,transition_within_90d,2099.34728943971,1,0.0,0.05399399193650084,720101,2
+Office Visit -> Appointment,demographic_race,transition_within_90d,209.87505469722078,8,5.288420516016415e-41,0.05240824632439808,76412,9
+Patient Outreach -> Office Visit,geography_department_county,transition_within_90d,326.95159610229604,7,1.0521361431580808e-66,0.05183032739922476,121707,8
+Office Visit -> Imaging,demographic_birth_year_bin,transition_within_90d,648.0965341582956,22,6.722476516277248e-123,0.051704833904188216,242425,23
+Hospital Encounter -> Office Visit,demographic_ethnicity,transition_within_90d,686.3286195941354,3,1.934066431020824e-148,0.05115338291948521,262291,4
+Office Visit -> Hospital Encounter,demographic_ethnicity,transition_within_90d,395.9041625066598,3,1.7073846332116884e-85,0.0511298752938157,151440,4
+Lab Visit -> Imaging,geography_department_county,transition_within_90d,189.70947845125727,8,9.374377862358507e-37,0.05005107434476147,75729,9
+Office Visit -> Lab Visit,demographic_birth_year_bin,transition_within_90d,1263.7252262038783,22,1.093791101901762e-253,0.048767244844154976,531369,23
+Imaging -> Office Visit,demographic_race,transition_within_90d,457.5806821417246,8,8.779831154580534e-94,0.048600530061082864,193725,9
+Patient Outreach -> Patient Outreach,demographic_race,transition_within_90d,579.0088563503382,8,7.605834135966341e-120,0.047483851619147165,256799,9
+Lab Visit -> Hospital Encounter,demographic_race,transition_within_90d,189.38465800423444,8,1.0971535426940187e-36,0.047168437216745976,85122,9
+Imaging -> Office Visit,demographic_ethnicity,transition_within_90d,420.91045292277516,3,6.539123248307484e-91,0.04661245969149824,193725,4
+Imaging -> Lab Visit,demographic_sex_assigned_at_birth,transition_within_90d,128.9246176449267,4,6.612509458393122e-27,0.046317118132862024,60097,5
+Office Visit -> Hospital Encounter,geography_department_county,transition_within_90d,334.2135340388481,9,1.4139197424207227e-66,0.046139980308780464,156989,10
+Imaging -> Lab Visit,geography_department_specialty,transition_within_90d,129.96791179427254,3,5.495263071359841e-28,0.046070375884641385,61234,4
+Treatment -> Treatment,demographic_ethnicity,transition_within_90d,459.7750480864674,3,2.4846837988904612e-99,0.045882952211370245,218395,4
+Treatment -> Treatment,geography_department_county,transition_within_90d,451.3227506164089,5,2.546497006464614e-95,0.04516887480175073,221212,6
+Hospital Encounter -> Appointment,demographic_ethnicity,transition_within_90d,182.26077930743298,3,2.8656610751499515e-39,0.04331503009106954,97144,4
+Hospital Encounter -> Lab Visit,demographic_ethnicity,transition_within_90d,91.10335652200476,3,1.2692748552485586e-19,0.04153333165205378,52813,4
+Imaging -> Imaging,geography_department_county,transition_within_90d,124.81254988858721,4,5.0053147804281436e-26,0.0414721500271824,72568,5
+Office Visit -> Imaging,demographic_sex_assigned_at_birth,transition_within_90d,403.3694033351256,5,5.572450183649464e-85,0.04078900102871307,242447,6
+Hospital Encounter -> Hospital Encounter,demographic_ethnicity,transition_within_90d,563.9581381745646,3,6.552059365221462e-122,0.04051234449559819,343615,4
+Office Visit -> Imaging,geography_department_county,transition_within_90d,394.6125297186057,9,1.9322341451150492e-79,0.03997211975920078,246977,10
+Imaging -> Lab Visit,geography_department_county,transition_within_90d,96.57877077552433,3,8.45271518255751e-21,0.039714081419357804,61234,4
+Office Visit -> Lab Visit,demographic_sex_assigned_at_birth,transition_within_90d,787.5601991586929,6,7.501687433432675e-167,0.03849679434493325,531416,7
+Patient Outreach -> Patient Outreach,demographic_ethnicity,transition_within_90d,376.91587694623576,3,2.2129276168039946e-81,0.0383111820408206,256799,4
+Imaging -> Office Visit,geography_department_county,transition_within_90d,274.305159212969,4,3.7648744379047976e-58,0.03731588926096365,196991,5
+Patient Outreach -> Patient Outreach,demographic_sex_assigned_at_birth,transition_within_90d,324.05655231028794,4,6.986773911194385e-69,0.03552333565752251,256799,5
+Office Visit -> Appointment,demographic_ethnicity,transition_within_90d,84.02761569105533,3,4.196289015197551e-18,0.033161199909470876,76412,4
+Lab Visit -> Hospital Encounter,demographic_ethnicity,transition_within_90d,93.50085453369,3,3.876749712101521e-20,0.033142623285244074,85122,4
+Lab Requisition -> Lab Requisition,geography_department_county,transition_within_90d,109.86222790504357,2,1.3922599349193626e-24,0.03264272781327317,103104,3
+Appointment -> Appointment,demographic_ethnicity,transition_within_90d,366.32038969559756,3,4.361033505818438e-79,0.032155554450083806,354282,4
+Imaging -> Office Visit,geography_department_specialty,transition_within_90d,202.57500496784493,4,1.0500721981670822e-42,0.03206784211480611,196991,5
+Office Visit -> Lab Visit,demographic_race,transition_within_90d,535.1715732046939,8,1.9864853970995587e-110,0.031734320632477525,531416,9
+Office Visit -> Hospital Encounter,patient_mychart_activation_status,transition_within_90d,151.52711201004695,1,8.038597524929326e-35,0.031067804346288357,156989,2
+Treatment -> Treatment,patient_mychart_activation_status,transition_within_90d,205.87918330838804,1,1.0888116959868956e-46,0.030507166847003685,221212,2
+Imaging -> Lab Visit,demographic_race,transition_within_90d,54.99600734853535,8,4.42282245524173e-9,0.03025096159431119,60097,9
+Office Visit -> Appointment,patient_mychart_activation_status,transition_within_90d,57.71305272425248,1,3.032835823755144e-14,0.026856953447134152,80013,2
+Hospital Encounter -> Appointment,patient_mychart_activation_status,transition_within_90d,76.9616352956824,1,1.7431135858855254e-18,0.02675162132477533,107541,2
+Imaging -> Lab Visit,patient_mychart_activation_status,transition_within_90d,41.61634635994366,1,1.1106078390409964e-10,0.02606967756448146,61234,2
+Hospital Encounter -> Office Visit,patient_mychart_activation_status,transition_within_90d,163.90729853157188,1,1.5849401969193018e-37,0.02459439458578487,270973,2
+Patient Outreach -> Office Visit,patient_mychart_activation_status,transition_within_90d,69.64637261728444,1,7.094909619582295e-17,0.023921668749765188,121707,2
+Lab Visit -> Imaging,demographic_race,transition_within_90d,41.55900311892717,8,1.6382918661926197e-6,0.023663124339404498,74220,9
+Lab Requisition -> Lab Requisition,patient_mychart_activation_status,transition_within_90d,57.550073455978335,1,3.2948361003615185e-14,0.023625727144044272,103104,2
+Office Visit -> Imaging,demographic_race,transition_within_90d,116.10877079784265,8,2.105152833880048e-21,0.02188386900102803,242447,9
+Treatment -> Treatment,demographic_birth_year_bin,transition_within_90d,103.69432220585833,22,1.4496728554174698e-12,0.02179014499617533,218391,23
+Office Visit -> Lab Visit,patient_mychart_activation_status,transition_within_90d,235.52495971824266,1,3.719646313875426e-53,0.020762869168923087,546339,2
+Lab Visit -> Lab Visit,geography_department_specialty,transition_within_90d,55.12659500791736,4,3.056471385540963e-11,0.020111838594586817,136288,5
+Appointment -> Appointment,demographic_sex_assigned_at_birth,transition_within_90d,114.76090390582384,5,4.034584754142072e-23,0.01799792494086094,354282,6
+Lab Visit -> Imaging,demographic_ethnicity,transition_within_90d,23.462836077512307,3,0.000032336272854059215,0.017779919003540607,74220,4
+Office Visit -> Imaging,demographic_ethnicity,transition_within_90d,74.1848437173223,3,5.417559873604894e-16,0.01749239137764902,242447,4
+Imaging -> Lab Visit,demographic_ethnicity,transition_within_90d,18.378957882199924,3,0.0003673740079804795,0.017487754378202415,60097,4
+Office Visit -> Lab Visit,demographic_ethnicity,transition_within_90d,148.70413326055294,3,5.015346568936525e-32,0.016728007207761644,531416,4
+Appointment -> Hospital Encounter,demographic_race,transition_within_90d,44.73155479742714,8,4.137169700300809e-7,0.015594323696854262,183942,9
+Appointment -> Hospital Encounter,demographic_sex_assigned_at_birth,transition_within_90d,43.329843077599755,6,1.0036150696968277e-7,0.015348046488141818,183942,7
+Lab Visit -> Hospital Encounter,patient_mychart_activation_status,transition_within_90d,19.319480970031357,1,0.000011057244264464135,0.014739768895264559,88923,2
+Imaging -> Imaging,geography_department_specialty,transition_within_90d,14.898867460365805,4,0.004915635158044969,0.01432860964675868,72568,5
+Office Visit -> Patient Outreach,patient_mychart_activation_status,transition_within_90d,15.171839123859495,1,0.00009815639934528804,0.01347061443483845,83611,2
+Treatment -> Treatment,demographic_sex_assigned_at_birth,transition_within_90d,34.91718574459202,4,4.830899967885704e-7,0.012644401305792691,218395,5
+Lab Visit -> Imaging,patient_mychart_activation_status,transition_within_90d,11.045669801740047,1,0.000888945811896806,0.012077162703523171,75729,2
+Lab Visit -> Hospital Encounter,geography_department_specialty,transition_within_90d,11.268632586023436,2,0.003573119364951635,0.011257152679733744,88923,3
+Hospital Encounter -> Patient Outreach,patient_mychart_activation_status,transition_within_90d,5.312227958506969,1,0.0211762587394516,0.010374213354811668,49359,2
+Appointment -> Hospital Encounter,demographic_ethnicity,transition_within_90d,18.894007881214016,3,0.0002875473613919462,0.010134949614594534,183942,4
+Office Visit -> Imaging,patient_mychart_activation_status,transition_within_90d,21.443145315213794,1,3.6447665499818204e-6,0.009317855879083367,246977,2
+Lab Visit -> Office Visit,geography_department_specialty,transition_within_90d,30.532670347338502,5,0.000011582888474883992,0.008308863027412424,442264,6
+Lab Visit -> Imaging,geography_department_specialty,transition_within_90d,5.106549253304683,4,0.2765385577708968,0.008211691996830731,75729,5
+Lab Visit -> Lab Visit,patient_mychart_activation_status,transition_within_90d,8.777760491407896,1,0.0030492533896029554,0.008025332855834401,136288,2
+Appointment -> Hospital Encounter,patient_mychart_activation_status,transition_within_90d,9.07268913884701,1,0.0025945523947869765,0.0067808582055567945,197318,2
+Imaging -> Office Visit,patient_mychart_activation_status,transition_within_90d,9.015900946045086,1,0.002676409312722565,0.0067652114215109764,196991,2
+Hospital Encounter -> Lab Visit,patient_mychart_activation_status,transition_within_90d,2.1551923594310582,1,0.1420886475795209,0.006230209441042642,55524,2
+Appointment -> Appointment,patient_mychart_activation_status,transition_within_90d,10.523570631301634,1,0.0011786153754715916,0.004985228932262886,423441,2
+Patient Outreach -> Patient Outreach,patient_mychart_activation_status,transition_within_90d,4.605348114250917,1,0.03187238173981051,0.0041295192226000555,270062,2
+Appointment -> Office Visit,patient_mychart_activation_status,transition_within_90d,0.42074203544987404,1,0.516567015073341,0.0027833002203403266,54312,2
+Lab Visit -> Office Visit,patient_mychart_activation_status,transition_within_90d,1.2298533688850983,1,0.26743555622478143,0.0016675769089699796,442264,2

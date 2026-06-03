@@ -1,0 +1,4 @@
+scope,rows,with_patient_home_geo,with_department_geo,with_both_geo,with_diagnosis_group,distinct_patient_cbg,distinct_department_tracts,tiger_file_available,diagnosis_file_available
+patients,947685,334370,,,,1321,,true,true
+departments,11597,,1450,,,,63,true,true
+encounters,7675801,5526596,5467358,4025101,6096451,,,true,true
